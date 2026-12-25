@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Письмо для Нины</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#d4af37;
+    --parchment:#f4e4c1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Cinzel',serif;
+    background:radial-gradient(ellipse at top,#2a1a3e,#0d0d1a 70%);
+    color:var(--parchment);
+    min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    padding:20px;overflow-x:hidden;
+  }
+  .snow{position:fixed;top:-10px;color:#fff;opacity:.7;pointer-events:none;animation:fall linear infinite;font-size:14px}
+  @keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+  .stage{
+    max-width:560px;width:100%;
+    background:linear-gradient(145deg,#2a1f3d,#1a1428);
+    border:1px solid rgba(212,175,55,.35);
+    border-radius:16px;
+    padding:36px 28px;
+    box-shadow:0 0 60px rgba(212,175,55,.12), inset 0 0 40px rgba(0,0,0,.4);
+    position:relative;z-index:2;
+    text-align:center;
+    animation:fadeIn .8s ease;
+  }
+  @keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+  .step{display:none}
+  .step.active{display:block}
+  h1{font-size:1.6rem;color:var(--gold);letter-spacing:1px;margin-bottom:14px}
+  h2{font-size:1.2rem;color:var(--gold);margin-bottom:12px}
+  p{line-height:1.7;font-size:1rem;margin-bottom:14px;opacity:.92}
+  .script{font-family:'Marck Script',cursive;font-size:1.5rem;color:var(--parchment)}
+  .btn{
+    background:transparent;border:1px solid var(--gold);color:var(--gold);
+    font-family:'Cinzel',serif;font-size:.95rem;letter-spacing:1px;
+    padding:12px 28px;border-radius:8px;cursor:pointer;
+    transition:all .3s;margin-top:10px;
+  }
+  .btn:hover{background:var(--gold);color:#1a1428;box-shadow:0 0 20px rgba(212,175,55,.5)}
+  .seal{
+    width:90px;height:90px;margin:0 auto 18px;
+    background:radial-gradient(circle,#8b0000,#4a0000);
+    border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:2rem;color:var(--gold);border:3px solid var(--gold);
+    box-shadow:0 0 25px rgba(212,175,55,.4);
+    cursor:pointer;transition:transform .3s;
+  }
+  .seal:hover{transform:scale(1.08) rotate(5deg)}
+  .barcode{
+    background:#fff;padding:16px 14px 10px;border-radius:10px;
+    display:inline-block;margin:14px auto;
+  }
+  .barcode img{display:block;max-width:100%;height:auto}
+  .barcode .code-num{
+    font-family:monospace;
+    font-size:1.3rem;
+    font-weight:700;
+    color:#111;
+    letter-spacing:4px;
+    margin-top:8px;
+  }
+  .fade-out{animation:fadeOut .5s ease forwards}
+  @keyframes fadeOut{to{opacity:0;transform:translateY(-15px)}}
+  .sig{margin-top:18px;font-family:'Marck Script',cursive;font-size:1.4rem;color:var(--gold)}
+
+  /* Плавное появление строк шляпы */
+  #hatText{
+    min-height: 2.2em;
+    transition: opacity .5s ease;
+  }
+  #hatText.hat-fade{
+    opacity: 0;
+  }
+
+    .mg-sign{
+    margin-top: 18px;
+    text-align: center;
+    line-height: 1.5;
+  }
+  .mg-sign .mg-sig-img{
+    display: block;
+    margin: 0 auto 6px;
+    width: 220px;
+    max-width: 80%;
+    height: auto;
+    opacity: .95;
+  }
+  .mg-sign .mg-line{
+    font-family: 'Cinzel', serif;
+    font-size: .95rem;
+    color: var(--gold);
+    letter-spacing: .5px;
+  }
+  .mg-sign .mg-name{
+    font-family: 'Cinzel', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--parchment);
+    letter-spacing: .5px;
+  }
+  .mg-sign .mg-title{
+    font-family: 'Cinzel', serif;
+    font-size: .85rem;
+    color: var(--gold);
+    opacity: .85;
+  }
+  .mg-sign .mg-ref{
+    font-size: .7rem;
+    vertical-align: super;
+    opacity: .7;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+
+  <!-- ШАГ 1: КОНВЕРТ -->
+  <div class="step active" id="step1">
+    <div class="seal" onclick="next(1)">🦉</div>
+    <h1>Мисс Нина</h1>
+    <p>Сова уже здесь. Письмо ждёт.</p>
+    <button class="btn" onclick="next(1)">Открыть письмо</button>
+  </div>
+
+  <!-- ШАГ 2: ПИСЬМО -->
+  <div class="step" id="step2">
+    <h2>Письмо из Хогвартса</h2>
+    <p class="script">Дорогая Нина,</p>
+    <p>Мы рады сообщить, что вы зачислены в программу новогодних чудес. Ваш персональный подарок уже готов и ждёт своего часа.</p>
+    <p>Осталось лишь пройти распределение — и узнать, что вас ждёт в этом году.</p>
+    <button class="btn" onclick="next(2)">Продолжить</button>
+  </div>
+
+  <!-- ШАГ 3: ШЛЯПА -->
+  <div class="step" id="step3">
+    <h2>Распределяющая шляпа</h2>
+    <p id="hatText">Хм... сложный случай... Я вижу здесь...</p>
+    <button class="btn" id="hatBtn" onclick="hat()">Надеть шляпу</button>
+  </div>
+
+  <!-- ШАГ 4: ПОЗДРАВЛЕНИЕ -->
+  <div class="step" id="step4">
+    <h2 id="toneTitle"></h2>
+    <p id="toneText"></p>
+    <p class="script">С Новым годом, Нина!</p>
+    <button class="btn" onclick="next(4)">И ещё кое-что...</button>
+  </div>
+
+    <!-- ШАГ 5: ШТРИХКОД -->
+  <div class="step" id="step5">
+    <h2>Твой сюрприз</h2>
+    <p>Он уже совсем близко. Осталось только отсканировать.</p>
+    <div class="barcode">
+      <img id="barImg" alt="Штрихкод">
+      <div class="code-num" id="barNum"></div>
+    </div>
+
+    <div class="mg-sign">
+      <!-- Картинка-подпись (росчерк). Можно заменить на свою -->
+      <svg class="mg-sig-img" viewBox="0 0 300 90" xmlns="http://www.w3.org/2000/svg" aria-label="Подпись Минервы МакГонагалл">
+        <path d="M10 62 C 30 20, 55 20, 60 55 C 62 70, 45 78, 38 65 C 32 52, 50 38, 72 48 C 90 56, 82 72, 96 60 C 108 50, 110 30, 118 48 C 124 62, 132 66, 140 52 C 148 38, 158 34, 166 50 C 172 62, 182 64, 190 50 C 198 36, 210 34, 218 52 C 224 66, 236 64, 244 48 C 250 36, 262 36, 270 52 C 276 64, 286 60, 292 48"
+              fill="none" stroke="#d4af37" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20 78 C 80 70, 180 84, 280 72"
+              fill="none" stroke="#d4af37" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+      </svg>
+      <div class="mg-line">С уважением,</div>
+      <div class="mg-name">Минерва МакГонагалл</div>
+      <div class="mg-title">Заместитель директора<span class="mg-ref">[2]</span></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ==== НАСТРОЙКИ ====
+const BARCODE_URL = "https://example.com/podarok"; // ← ЗАМЕНИ на свою ссылку
+const BARCODE_NUMBER = "2026 0000"; // ← ВПИШИ СВОЁ ЧИСЛО (просто текст под полосами)
+const TONE = "A"; // "A" — игривый, "B" — сдержанный, "C" — с лёгким романтичным подтекстом
+const BARCODE_FORMAT = "code128"; // можно: code128, ean13, code39
+
+const tones = {
+  A: {
+    title: "Нина, ты попала в нужное место",
+    text: "Шляпа сказала: «Здесь живёт любопытство и что-то неуловимо хорошее. Отправляй в Новый год — там точно будет интересно». Так что держи письмо, читай между строк и не удивляйся, если в новогоднюю ночь случится что-то волшебное."
+  },
+  B: {
+    title: "С Новым годом, Нина",
+    text: "Пусть этот год принесёт много тёплых вечеров, приятных неожиданностей и поводов улыбаться. Шляпа сказала, что ты из тех, кто умеет находить чудеса в обычных днях — пусть их будет больше."
+  },
+  C: {
+    title: "Нина, у меня есть вопрос...",
+    text: "Шляпа долго думала и сказала: «Тут явно что-то большее, чем просто знакомство». Я не знаю, что она имела в виду, но, кажется, в Новом году стоит это выяснить. Как ты смотришь на то, чтобы начать с чего-то простого?"
+  }
+};
+
+// Применяем тон
+const t = tones[TONE];
+document.getElementById('toneTitle').textContent = t.title;
+document.getElementById('toneText').textContent = t.text;
+
+// Число под штрихкодом — фиксированное, из настроек
+document.getElementById('barNum').textContent = BARCODE_NUMBER;
+
+// Штрихкод через API (данные = BARCODE_URL)
+document.getElementById('barImg').src =
+  "https://barcode.tec-it.com/barcode.ashx?data=" +
+  encodeURIComponent(BARCODE_URL) +
+  "&code=" + BARCODE_FORMAT +
+  "&translate-esc=on&dpi=96";
+
+// Переходы
+function next(n){
+  const cur = document.getElementById('step'+n);
+  cur.classList.add('fade-out');
+  setTimeout(()=>{
+    cur.classList.remove('active','fade-out');
+    document.getElementById('step'+(n+1)).classList.add('active');
+  }, 450);
+}
+
+// Шляпа: каждая строка держится 2.2с, плавно появляется, кнопка сразу скрывается
+let hatDone = false;
+function hat(){
+  if(hatDone) return;
+  hatDone = true;
+
+  // 1. Скрываем кнопку сразу
+  const btn = document.getElementById('hatBtn');
+  btn.style.display = 'none';
+
+  const el = document.getElementById('hatText');
+  const lines = [
+    "Хм... сложный случай...",
+    "Я вижу здесь... любопытство...",
+    "И что-то ещё... неуловимо хорошее...",
+    "Ага! Отправляй в Новый год!"
+  ];
+
+  const HOLD = 2200;   // сколько строка висит на экране
+  const FADE = 500;    // длительность плавного появления/исчезновения
+  const PAUSE_AFTER = 1800; // пауза после последней строки перед переходом
+
+  let i = 0;
+
+  function showLine(){
+    // плавно скрываем текущую (кроме первой, её просто меняем)
+    el.classList.add('hat-fade');
+    setTimeout(()=>{
+      el.textContent = lines[i];
+      el.classList.remove('hat-fade');
+      i++;
+      if(i < lines.length){
+        setTimeout(showLine, HOLD);
+      } else {
+        // последняя строка — держим дольше и переходим
+        setTimeout(()=>{
+          document.getElementById('step3').classList.add('fade-out');
+          setTimeout(()=>{
+            document.getElementById('step3').classList.remove('active','fade-out');
+            document.getElementById('step4').classList.add('active');
+          }, FADE);
+        }, PAUSE_AFTER);
+      }
+    }, FADE);
+  }
+
+  // Первая строка уже на экране — просто ждём HOLD и начинаем цикл
+  setTimeout(showLine, HOLD);
+}
+
+// Снег
+for(let i=0;i<40;i++){
+  const s = document.createElement('div');
+  s.className = 'snow';
+  s.textContent = '❄';
+  s.style.left = Math.random()*100 + 'vw';
+  s.style.animationDuration = (6 + Math.random()*8) + 's';
+  s.style.animationDelay = Math.random()*5 + 's';
+  s.style.fontSize = (8 + Math.random()*12) + 'px';
+  document.body.appendChild(s);
+}
+</script>
+</body>
+</html>

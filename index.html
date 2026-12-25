@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Письмо для Нины</title>
+<title>Письмо</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Marck+Script&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -60,6 +60,9 @@
     display:inline-block;margin:14px auto;
   }
   .barcode img{display:block;max-width:100%;height:auto}
+  .barcode + .barcode{
+    margin-top: 10px;
+  }
   .barcode .code-num{
     font-family:monospace;
     font-size:1.3rem;
@@ -152,7 +155,7 @@
   <div class="step" id="step4">
     <h2 id="toneTitle"></h2>
     <p id="toneText"></p>
-    <p class="script">С Новым годом, Нина!</p>
+    <p class="script">С Новым годом!</p>
     <button class="btn" onclick="next(4)">И ещё кое-что...</button>
   </div>
 
@@ -160,9 +163,15 @@
   <div class="step" id="step5">
     <h2>Твой сюрприз</h2>
     <p>Он уже совсем близко. Осталось только отсканировать.</p>
+
     <div class="barcode">
-      <img id="barImg" alt="Штрихкод">
-      <div class="code-num" id="barNum"></div>
+      <img src="barcode1.png" alt="Штрихкод 1">
+      <div class="code-num" id="barNum1"></div>
+    </div>
+
+    <div class="barcode">
+      <img src="barcode2.png" alt="Штрихкод 2">
+      <div class="code-num" id="barNum2"></div>
     </div>
 
     <div class="mg-sign">
@@ -173,6 +182,7 @@
         <path d="M20 78 C 80 70, 180 84, 280 72"
               fill="none" stroke="#d4af37" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
       </svg>
+
       <div class="mg-line">С уважением,</div>
       <div class="mg-name">Минерва МакГонагалл</div>
       <div class="mg-title">Заместитель директора<span class="mg-ref">[2]</span></div>
@@ -183,24 +193,16 @@
 
 <script>
 // ==== НАСТРОЙКИ ====
-const BARCODE_URL = "https://example.com/podarok"; // ← ЗАМЕНИ на свою ссылку
-const BARCODE_NUMBER = "2026 0000"; // ← ВПИШИ СВОЁ ЧИСЛО (просто текст под полосами)
-const TONE = "B"; // "A" — игривый, "B" — сдержанный, "C" — с лёгким романтичным подтекстом
-const BARCODE_FORMAT = "code128"; // можно: code128, ean13, code39
+const BARCODE_NUMBER_1 = "1288 8891 2 * 0243";
+const BARCODE_NUMBER_2 = "2501 5954 5 * 1338";
+const TONE = "B";
+const BARCODE_FORMAT = "code128";
 
 const tones = {
-  A: {
-    title: "Нина, ты попала в нужное место",
-    text: "Шляпа сказала: «Здесь живёт любопытство и что-то неуловимо хорошее. Отправляй в Новый год — там точно будет интересно». Так что держи письмо, читай между строк и не удивляйся, если в новогоднюю ночь случится что-то волшебное."
-  },
   B: {
-    title: "С Новым годом, Нина",
+    title: "Шляпа приняла решение, и определила тебя на... пункт Авито!",
     text: "Пусть этот год принесёт много тёплых вечеров, приятных неожиданностей и поводов улыбаться. Шляпа сказала, что ты из тех, кто умеет находить чудеса в обычных днях — пусть их будет больше."
   },
-  C: {
-    title: "Нина, у меня есть вопрос...",
-    text: "Шляпа долго думала и сказала: «Тут явно что-то большее, чем просто знакомство». Я не знаю, что она имела в виду, но, кажется, в Новом году стоит это выяснить. Как ты смотришь на то, чтобы начать с чего-то простого?"
-  }
 };
 
 // Применяем тон
@@ -208,15 +210,9 @@ const t = tones[TONE];
 document.getElementById('toneTitle').textContent = t.title;
 document.getElementById('toneText').textContent = t.text;
 
-// Число под штрихкодом — фиксированное, из настроек
-document.getElementById('barNum').textContent = BARCODE_NUMBER;
-
-// Штрихкод через API (данные = BARCODE_URL)
-document.getElementById('barImg').src =
-  "https://barcode.tec-it.com/barcode.ashx?data=" +
-  encodeURIComponent(BARCODE_URL) +
-  "&code=" + BARCODE_FORMAT +
-  "&translate-esc=on&dpi=96";
+// Числа под штрихкодами — из настроек
+document.getElementById('barNum1').textContent = BARCODE_NUMBER_1;
+document.getElementById('barNum2').textContent = BARCODE_NUMBER_2;
 
 // Переходы
 function next(n){
@@ -243,7 +239,6 @@ function hat(){
     "Хм... сложный случай...",
     "Я вижу здесь... любопытство...",
     "И что-то ещё... неуловимо хорошее...",
-    "Ага! Отправляй в Новый год!"
   ];
 
   const HOLD = 2200;   // сколько строка висит на экране

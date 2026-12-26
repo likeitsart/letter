@@ -125,12 +125,10 @@
 
     <div class="barcode">
       <img src="barcode1.png" alt="Штрихкод 1">
-      <div class="code-num" id="barNum1"></div>
     </div>
 
     <div class="barcode">
       <img src="barcode2.png" alt="Штрихкод 2">
-      <div class="code-num" id="barNum2"></div>
     </div>
 
     <div class="mg-sign">
@@ -149,12 +147,6 @@
 </div>
 
 <script>
-// ==== НАСТРОЙКИ ====
-const BARCODE_NUMBER_1 = "2501 5954 5 * 1338"; // ← число под первым штрихкодом
-const BARCODE_NUMBER_2 = "2501 5954 5 * 1338"; // ← число под вторым штрихкодом
-
-document.getElementById('barNum1').textContent = BARCODE_NUMBER_1;
-document.getElementById('barNum2').textContent = BARCODE_NUMBER_2;
 
 // Переход
 function next(n){

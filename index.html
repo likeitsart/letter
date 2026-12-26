@@ -37,7 +37,11 @@
   .step.active{display:block}
   h1{font-size:1.6rem;color:var(--gold);letter-spacing:1px;margin-bottom:14px}
   h2{font-size:1.2rem;color:var(--gold);margin-bottom:12px}
+    #step1 h2{
+    margin-bottom: 30px;
+  }
   p{line-height:1.7;font-size:1rem;margin-bottom:14px;opacity:.92}
+
   .script{font-family:'Marck Script',cursive;font-size:1.5rem;color:var(--parchment)}
   .btn{
     background:transparent;border:1px solid var(--gold);color:var(--gold);
@@ -46,23 +50,12 @@
     transition:all .3s;margin-top:10px;
   }
   .btn:hover{background:var(--gold);color:#1a1428;box-shadow:0 0 20px rgba(212,175,55,.5)}
-  .seal{
-    width:90px;height:90px;margin:0 auto 18px;
-    background:radial-gradient(circle,#8b0000,#4a0000);
-    border-radius:50%;display:flex;align-items:center;justify-content:center;
-    font-size:2rem;color:var(--gold);border:3px solid var(--gold);
-    box-shadow:0 0 25px rgba(212,175,55,.4);
-    cursor:pointer;transition:transform .3s;
-  }
-  .seal:hover{transform:scale(1.08) rotate(5deg)}
   .barcode{
     background:#fff;padding:16px 14px 10px;border-radius:10px;
     display:inline-block;margin:14px auto;
   }
   .barcode img{display:block;max-width:100%;height:auto}
-  .barcode + .barcode{
-    margin-top: 10px;
-  }
+  .barcode + .barcode{margin-top:10px}
   .barcode .code-num{
     font-family:monospace;
     font-size:1.3rem;
@@ -73,18 +66,8 @@
   }
   .fade-out{animation:fadeOut .5s ease forwards}
   @keyframes fadeOut{to{opacity:0;transform:translateY(-15px)}}
-  .sig{margin-top:18px;font-family:'Marck Script',cursive;font-size:1.4rem;color:var(--gold)}
 
-  /* Плавное появление строк шляпы */
-  #hatText{
-    min-height: 2.2em;
-    transition: opacity .5s ease;
-  }
-  #hatText.hat-fade{
-    opacity: 0;
-  }
-
-    .mg-sign{
+  .mg-sign{
     margin-top: 18px;
     text-align: center;
     line-height: 1.5;
@@ -127,40 +110,16 @@
 
 <div class="stage">
 
-  <!-- ШАГ 1: КОНВЕРТ -->
+  <!-- ШАГ 1: ПИСЬМО -->
   <div class="step active" id="step1">
-    <div class="seal" onclick="next(1)">🦉</div>
-    <h1>Мисс Нина</h1>
-    <p>Сова уже здесь. Письмо ждёт.</p>
-    <button class="btn" onclick="next(1)">Открыть письмо</button>
-  </div>
-
-  <!-- ШАГ 2: ПИСЬМО -->
-  <div class="step" id="step2">
     <h2>Письмо из Хогвартса</h2>
     <p class="script">Дорогая Нина,</p>
-    <p>Мы рады сообщить, что вы зачислены в программу новогодних чудес. Ваш персональный подарок уже готов и ждёт своего часа.</p>
-    <p>Осталось лишь пройти распределение — и узнать, что вас ждёт в этом году.</p>
-    <button class="btn" onclick="next(2)">Продолжить</button>
+    <p>Пусть этот год принесёт много тёплых вечеров, приятных неожиданностей и поводов улыбаться.</p>
+    <button class="btn" onclick="next(1)">Открыть</button>
   </div>
 
-  <!-- ШАГ 3: ШЛЯПА -->
-  <div class="step" id="step3">
-    <h2>Распределяющая шляпа</h2>
-    <p id="hatText">Хм... сложный случай... Я вижу здесь...</p>
-    <button class="btn" id="hatBtn" onclick="hat()">Надеть шляпу</button>
-  </div>
-
-  <!-- ШАГ 4: ПОЗДРАВЛЕНИЕ -->
-  <div class="step" id="step4">
-    <h2 id="toneTitle"></h2>
-    <p id="toneText"></p>
-    <p class="script">С Новым годом!</p>
-    <button class="btn" onclick="next(4)">И ещё кое-что...</button>
-  </div>
-
-    <!-- ШАГ 5: ШТРИХКОД -->
-  <div class="step" id="step5">
+  <!-- ШАГ 2: ШТРИХКОДЫ -->
+  <div class="step" id="step2">
     <h2>Твой сюрприз</h2>
     <p>Он уже совсем близко. Осталось только отсканировать.</p>
 
@@ -175,14 +134,12 @@
     </div>
 
     <div class="mg-sign">
-      <!-- Картинка-подпись (росчерк). Можно заменить на свою -->
       <svg class="mg-sig-img" viewBox="0 0 300 90" xmlns="http://www.w3.org/2000/svg" aria-label="Подпись Минервы МакГонагалл">
         <path d="M10 62 C 30 20, 55 20, 60 55 C 62 70, 45 78, 38 65 C 32 52, 50 38, 72 48 C 90 56, 82 72, 96 60 C 108 50, 110 30, 118 48 C 124 62, 132 66, 140 52 C 148 38, 158 34, 166 50 C 172 62, 182 64, 190 50 C 198 36, 210 34, 218 52 C 224 66, 236 64, 244 48 C 250 36, 262 36, 270 52 C 276 64, 286 60, 292 48"
               fill="none" stroke="#d4af37" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M20 78 C 80 70, 180 84, 280 72"
               fill="none" stroke="#d4af37" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
       </svg>
-
       <div class="mg-line">С уважением,</div>
       <div class="mg-name">Минерва МакГонагалл</div>
       <div class="mg-title">Заместитель директора<span class="mg-ref">[2]</span></div>
@@ -193,28 +150,13 @@
 
 <script>
 // ==== НАСТРОЙКИ ====
-const BARCODE_NUMBER_1 = "1288 8891 2 * 0243";
-const BARCODE_NUMBER_2 = "2501 5954 5 * 1338";
-const TONE = "B";
-const BARCODE_FORMAT = "code128";
+const BARCODE_NUMBER_1 = "2501 5954 5 * 1338"; // ← число под первым штрихкодом
+const BARCODE_NUMBER_2 = "2501 5954 5 * 1338"; // ← число под вторым штрихкодом
 
-const tones = {
-  B: {
-    title: "Шляпа приняла решение, и определила тебя на... пункт Авито!",
-    text: "Пусть этот год принесёт много тёплых вечеров, приятных неожиданностей и поводов улыбаться. Шляпа сказала, что ты из тех, кто умеет находить чудеса в обычных днях — пусть их будет больше."
-  },
-};
-
-// Применяем тон
-const t = tones[TONE];
-document.getElementById('toneTitle').textContent = t.title;
-document.getElementById('toneText').textContent = t.text;
-
-// Числа под штрихкодами — из настроек
 document.getElementById('barNum1').textContent = BARCODE_NUMBER_1;
 document.getElementById('barNum2').textContent = BARCODE_NUMBER_2;
 
-// Переходы
+// Переход
 function next(n){
   const cur = document.getElementById('step'+n);
   cur.classList.add('fade-out');
@@ -222,55 +164,6 @@ function next(n){
     cur.classList.remove('active','fade-out');
     document.getElementById('step'+(n+1)).classList.add('active');
   }, 450);
-}
-
-// Шляпа: каждая строка держится 2.2с, плавно появляется, кнопка сразу скрывается
-let hatDone = false;
-function hat(){
-  if(hatDone) return;
-  hatDone = true;
-
-  // 1. Скрываем кнопку сразу
-  const btn = document.getElementById('hatBtn');
-  btn.style.display = 'none';
-
-  const el = document.getElementById('hatText');
-  const lines = [
-    "Хм... сложный случай...",
-    "Я вижу здесь... любопытство...",
-    "И что-то ещё... неуловимо хорошее...",
-  ];
-
-  const HOLD = 2200;   // сколько строка висит на экране
-  const FADE = 500;    // длительность плавного появления/исчезновения
-  const PAUSE_AFTER = 1800; // пауза после последней строки перед переходом
-
-  let i = 0;
-
-  function showLine(){
-    // плавно скрываем текущую (кроме первой, её просто меняем)
-    el.classList.add('hat-fade');
-    setTimeout(()=>{
-      el.textContent = lines[i];
-      el.classList.remove('hat-fade');
-      i++;
-      if(i < lines.length){
-        setTimeout(showLine, HOLD);
-      } else {
-        // последняя строка — держим дольше и переходим
-        setTimeout(()=>{
-          document.getElementById('step3').classList.add('fade-out');
-          setTimeout(()=>{
-            document.getElementById('step3').classList.remove('active','fade-out');
-            document.getElementById('step4').classList.add('active');
-          }, FADE);
-        }, PAUSE_AFTER);
-      }
-    }, FADE);
-  }
-
-  // Первая строка уже на экране — просто ждём HOLD и начинаем цикл
-  setTimeout(showLine, HOLD);
 }
 
 // Снег
